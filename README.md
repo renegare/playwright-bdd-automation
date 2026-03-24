@@ -29,6 +29,37 @@ npm test
 | `npm run test:report`      | Open the HTML test report       |
 | `npm run codegen`          | Launch Playwright codegen tool  |
 
+### Run with a visible browser (non-headless)
+
+Tests run headless by default. To see the browser window:
+
+```bash
+npx playwright test --headed
+npx playwright test --grep @smoke --headed
+```
+
+### Run with a different browser
+
+Only Chromium is configured by default. To use Firefox or WebKit, first add them to `playwright.config.ts`:
+
+```ts
+projects: [
+  { name: 'chromium', use: { browserName: 'chromium' } },
+  { name: 'firefox', use: { browserName: 'firefox' } },
+  { name: 'webkit', use: { browserName: 'webkit' } },
+],
+```
+
+Then install the browsers and run:
+
+```bash
+npx playwright install firefox webkit
+
+npx playwright test --project=firefox
+npx playwright test --project=webkit
+npx playwright test --project=firefox --headed   # combine flags
+```
+
 ### Filter by tag
 
 Feature files use Gherkin tags (`@smoke`, `@regression`, `@slow`). Playwright's `--grep` flag maps directly to them:
