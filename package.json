@@ -1,0 +1,19 @@
+{
+  "name": "playwright-bdd-automation",
+  "version": "1.0.0",
+  "description": "E2E test automation using Playwright with BDD/Gherkin support",
+  "scripts": {
+    "pretest": "bddgen",
+    "test": "playwright test",
+    "test:smoke": "bddgen && playwright test --grep @smoke",
+    "test:regression": "bddgen && playwright test --grep @regression",
+    "test:report": "playwright show-report",
+    "codegen": "playwright codegen"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "playwright-bdd": "^8.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  }
+}
